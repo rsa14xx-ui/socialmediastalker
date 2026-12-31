@@ -74,7 +74,7 @@ export async function fetchProfile(
       );
     }
     if (!parsed) {
-      throw new ApiError('parse', 'The server returned a response that is not valid JSON.', res.status);
+      throw new ApiError('parse', 'Not valid JSON: ' + text.slice(0, 200), res.status);
     }
     return json;
   } finally {

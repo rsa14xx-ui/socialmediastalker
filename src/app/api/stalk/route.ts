@@ -29,7 +29,7 @@ export async function GET(req: NextRequest) {
   const timer = setTimeout(() => controller.abort(), UPSTREAM_TIMEOUT_MS);
 
   try {
-    const res = await fetch(url, { method: 'GET', signal: controller.signal, cache: 'no-store' });
+    const res = await fetch(url, { method: 'GET', signal: controller.signal, cache: 'no-store', headers: { 'user-agent': 'Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Mobile Safari/537.36', accept: 'application/json' } });
     const body = await res.text();
     const isJson = (res.headers.get('content-type') ?? '').includes('json');
     return new NextResponse(body, {
