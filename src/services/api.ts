@@ -234,7 +234,7 @@ export function parseResponse(json: unknown): ParsedResponse {
   const find = (aliases: string[], read: (v: unknown) => string | undefined): string | undefined => {
     const wanted = aliases.map(norm);
     for (const layer of layers) {
-      for (const key of Object.keys(layer)) {
+      for (const key of Object.keys(layer).sort((a, b) => wanted.indexOf(norm(a)) - wanted.indexOf(norm(b)))) {
         if (!wanted.includes(norm(key))) continue;
         const out = read(layer[key]);
         if (out !== undefined) {
@@ -279,7 +279,7 @@ export function parseResponse(json: unknown): ParsedResponse {
     const taken = used.get(layer);
     for (const key of Object.keys(layer)) {
       if (taken?.has(key)) continue;
-      if (IGNORED_EXTRA_KEYS.has(key.toLowerCase())) continue;
+      if (IGNORED_EXTRA_KEYS.has(key.toLowerCase()) || key.startsWith('raw_')) continue;
       const out = formatExtra(layer[key]);
       if (out !== undefined) extras.push([key, out]);
     }
